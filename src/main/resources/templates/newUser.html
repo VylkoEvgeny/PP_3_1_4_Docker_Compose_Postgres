@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>New User</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2>Add new user</h2>
+
+    <form th:action="@{/admin/create}"
+          th:object="${user}"
+          method="post">
+
+        <div class="mb-3">
+            <label class="form-label">
+                First Name
+            </label>
+
+            <label>
+                <input class="form-control"
+                       placeholder="Enter first name"
+                       th:field="*{firstName}">
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Last Name
+            </label>
+
+            <label>
+                <input class="form-control"
+                       placeholder="Enter last name"
+                       th:field="*{lastName}">
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Age
+            </label>
+
+            <label>
+                <input class="form-control"
+                       type="number"
+                       placeholder="Enter age"
+                       th:field="*{age}">
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Email
+            </label>
+
+            <label>
+                <input class="form-control"
+                       placeholder="Enter email"
+                       th:field="*{email}">
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Password
+            </label>
+
+            <label>
+                <input class="form-control"
+                       type="password"
+                       placeholder="Enter password"
+                       th:field="*{password}">
+            </label>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Role</label>
+            <label>
+                <select class="form-select role-select"
+                        name="roleId"
+                        multiple size="2">
+                    <option th:each="role : ${allRoles}"
+                            th:value="${role.id}"
+                            th:text="${role.roleName}">
+                    </option>
+                </select>
+            </label>
+            <div class="form-text">Зажмите Ctrl, чтобы выбрать несколько ролей.</div>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <button type="submit"
+                    class="btn btn-success">
+                Add new user
+            </button>
+
+            <a th:href="@{/admin}"
+               class="btn btn-danger">
+                Cancel
+            </a>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>
