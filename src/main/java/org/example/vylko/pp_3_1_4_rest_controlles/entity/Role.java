@@ -12,9 +12,6 @@ import java.util.Set;
 @Table(name = "roles")
 public class Role implements GrantedAuthority {
 
-    protected Role() {
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -30,6 +27,8 @@ public class Role implements GrantedAuthority {
         return roleName;
     }
 
+    protected Role() {
+    }
 
     public void setRoleName(String roleName) {
         this.roleName = roleName;
