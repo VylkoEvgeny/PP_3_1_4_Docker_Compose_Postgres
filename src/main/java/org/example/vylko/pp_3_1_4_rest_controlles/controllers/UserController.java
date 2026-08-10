@@ -11,14 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/user")
 public class UserController {
 
-    //    @GetMapping
-//    public String userPage(Authentication authentication,
-//                           Model model) {
-//        Object principal = authentication.getPrincipal();
-//        User user = (User) principal;
-//        model.addAttribute("user", user);
-//        return "userPage";
-//    }
     @GetMapping
     public String userPage(Authentication authentication, Model model) {
         Object principal = authentication.getPrincipal();

@@ -9,7 +9,6 @@ import org.example.vylko.pp_3_1_4_rest_controlles.service.UserServiceImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashSet;
 import java.util.List;
 
 @RestController

@@ -1,6 +1,5 @@
 package org.example.vylko.pp_3_1_4_rest_controlles.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 

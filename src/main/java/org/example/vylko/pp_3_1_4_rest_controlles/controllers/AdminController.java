@@ -50,15 +50,6 @@ public class AdminController {
         return "redirect:/admin";
     }
 
-    @GetMapping("/pageForEdit")
-    public String getPageForEditUser(Model model, @RequestParam("id") Long id) {
-        User user = userService.findById(id);
-        List<Role> allRoles = roleService.findAll();
-        model.addAttribute("user", user);
-        model.addAttribute("allRoles", allRoles);
-        return "editUser";
-    }
-
     @PatchMapping("/edit")
     public String editUser(@ModelAttribute User user,
                            @RequestParam(value = "roleId", required = false) Set<Long> roleId) {
